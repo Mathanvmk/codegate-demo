@@ -1,0 +1,35 @@
+pipeline {
+  agent any
+
+  tools {
+    maven 'maven3'
+  }
+
+  triggers {
+    pollSCM('H/2 * * * *')
+  }
+
+  stages {
+    stage('Build & Test') {
+      steps {
+        bat 'mvn clean verify'
+      }
+    }
+
+    stage('SonarQube Analysis') {
+      steps {
+        withSonarQubeEnv('sonar') {
+          bat 'mvn sonar:sonar -Dsonar.projectKey=codegate-demo'
+        }
+      }
+    }
+
+    stage('Quality Gate') {
+      steps {
+        timeout(time: 5, unit: 'MINUTES') {
+          waitForQualityGate abortPipeline: true
+        }
+      }
+    }
+  }
+}
