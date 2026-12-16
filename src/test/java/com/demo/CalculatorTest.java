@@ -10,4 +10,8 @@ class CalculatorTest {
         Calculator calc = new Calculator();
         assertEquals(5, calc.add(2, 3));
     }
+    @Test
+void subtractsTwoNumbers() {
+    assertEquals(1, new Calculator().subtract(3, 2));
+}
 }
