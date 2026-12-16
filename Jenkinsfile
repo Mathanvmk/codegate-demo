@@ -31,5 +31,12 @@ pipeline {
         }
       }
     }
+
+    stage('Release') {
+      steps {
+        archiveArtifacts artifacts: 'target/*.jar'
+        echo 'Quality gate passed - release artifact created.'
+      }
+    }
   }
 }
